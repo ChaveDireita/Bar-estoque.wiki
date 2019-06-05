@@ -1,0 +1,25 @@
+# Script do banco  
+  
+CREATE DATABASE barestoque;
+
+USE barestoque;
+
+CREATE TABLE categoria (codigo INT NOT NULL AUTO_INCREMENT PRIMARY KEY, nome VARCHAR (255));  
+  
+CREATE TABLE cliente (codigo INT NOT NULL AUTO_INCREMENT PRIMARY KEY, nome VARCHAR (255));  
+  
+CREATE TABLE fornecedor (codigo INT NOT NULL AUTO_INCREMENT PRIMARY KEY, nome VARCHAR (255), telefone VARCHAR (11), CNPJ VARCHAR (255));  
+  
+CREATE TABLE produto (codigo INT NOT NULL AUTO_INCREMENT PRIMARY KEY, nome VARCHAR (255), valor DOUBLE, unidade VARCHAR (45), validade DATE, codigo_categoria INT NOT NULL, codigo_fornecedor INT NOT NULL, FOREIGN KEY (codigo_categoria) REFERENCES categoria (codigo), FOREIGN KEY (codigo_fornecedor) REFERENCES fornecedor (codigo));  
+  
+CREATE TABLE compra (codigo INT NOT NULL AUTO_INCREMENT PRIMARY KEY, codigo_produto INT NOT NULL, quantidade INT, valor DOUBLE, FOREIGN KEY (codigo_produto) REFERENCES produto (codigo));  
+  
+CREATE TABLE prato (codigo INT NOT NULL AUTO_INCREMENT PRIMARY KEY, nome VARCHAR (255), valor DOUBLE);  
+  
+CREATE TABLE prato_ingrediente (codigo_produto INT NOT NULL, codigo_prato INT NOT NULL, quantidade INT, valor DOUBLE, PRIMARY KEY (codigo_produto, codigo_prato));  
+  
+CREATE TABLE venda (codigo INT NOT NULL AUTO_INCREMENT PRIMARY KEY, valor DOUBLE);  
+  
+CREATE TABLE venda_produto (codigo_venda INT NOT NULL, codigo_produto INT NOT NULL, PRIMARY KEY (codigo_produto, codigo_venda));  
+  
+DROP DATABASE barestoque;

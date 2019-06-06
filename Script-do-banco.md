@@ -22,4 +22,4 @@ CREATE TABLE venda (codigo INT NOT NULL AUTO_INCREMENT PRIMARY KEY, valor DOUBLE
   
 CREATE TABLE venda_produto (codigo_venda INT NOT NULL, codigo_produto INT NOT NULL, PRIMARY KEY (codigo_produto, codigo_venda));  
   
-DROP DATABASE barestoque;
+# #DROP DATABASE barestoque;

@@ -16,7 +16,7 @@ CREATE TABLE compra (codigo INT NOT NULL AUTO_INCREMENT PRIMARY KEY, codigo_prod
   
 CREATE TABLE prato (codigo INT NOT NULL AUTO_INCREMENT PRIMARY KEY, nome VARCHAR (255), valor DOUBLE);  
   
-CREATE TABLE prato_ingrediente (codigo_produto INT NOT NULL, codigo_prato INT NOT NULL, quantidade INT, valor DOUBLE, PRIMARY KEY (codigo_produto, codigo_prato));  
+CREATE TABLE prato_ingrediente (codigo_produto INT NOT NULL, codigo_prato INT NOT NULL, quantidade INT, PRIMARY KEY (codigo_produto, codigo_prato));  
   
 CREATE TABLE venda (codigo INT NOT NULL AUTO_INCREMENT PRIMARY KEY, valor DOUBLE);  
   
